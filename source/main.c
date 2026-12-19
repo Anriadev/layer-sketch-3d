@@ -78,9 +78,10 @@ static Layer* active = NULL;
 static int nextLayerId = 1;
 static Tex3DS_SubTexture canvasSub = { CW, CH, 0.0f, 1.0f, (float)CW / TEXW, 1.0f - (float)CH / TEXH };
 
-typedef struct { int layerId; u32* px; } Snapshot;
+typedef struct { int layerId; int group; u32* px; } Snapshot;   // group: snapshots que se deshacen juntos
 static Snapshot undoStack[MAX_UNDO], redoStack[MAX_UNDO];
 static int nUndo = 0, nRedo = 0;
+static int snapGroup = 0;
 
 // ---------------------------------------------------------------- estado
 enum { TOOL_PEN, TOOL_ERASER, TOOL_FILL };
@@ -107,6 +108,11 @@ static int paper = 0;
 static int overlay = OV_NONE;
 static bool dimOthers = true;
 static bool anyDrawn = false;
+// confirmación de "vaciar capa" / "borrar todo": hay que tocar dos veces en 3 s
+enum { CONFIRM_NONE, CONFIRM_LAYER, CONFIRM_ALL };
+static int confirmWhat = CONFIRM_NONE;
+static u64 confirmUntil = 0;
+static bool confirming(int what) { return confirmWhat == what && osGetTime() < confirmUntil; }
 static bool unsaved = false;
 
 // ---------------------------------------------------------------- modo balanceo
@@ -221,37 +227,65 @@ static void clearStack(Snapshot* s, int* n) {
 	*n = 0;
 }
 
-static void pushSnap(Snapshot* s, int* n, Layer* L) {
+static void pushSnap(Snapshot* s, int* n, Layer* L, int group) {
 	if (*n == MAX_UNDO) { free(s[0].px); memmove(&s[0], &s[1], (MAX_UNDO - 1) * sizeof(Snapshot)); (*n)--; }
 	u32* copy = malloc(CW * CH * 4);
 	if (!copy) return;
 	memcpy(copy, L->px, CW * CH * 4);
 	s[*n].layerId = L->id;
+	s[*n].group = group;
 	s[*n].px = copy;
 	(*n)++;
 }
 
 static void beginEdit(Layer* L) {
-	pushSnap(undoStack, &nUndo, L);
+	pushSnap(undoStack, &nUndo, L, ++snapGroup);
 	clearStack(redoStack, &nRedo);
 	unsaved = true;
 }
 
 static bool restore(Snapshot* from, int* nFrom, Snapshot* to, int* nTo) {
 	strokeBase = NULL;
+	bool done = false;
+	int group = 0;
 	while (*nFrom > 0) {
+		if (done && from[*nFrom - 1].group != group) break;   // solo el mismo grupo
 		Snapshot s = from[--(*nFrom)];
 		Layer* L = layerById(s.layerId);
 		if (!L) { free(s.px); continue; }   // la capa ya no existe
-		pushSnap(to, nTo, L);
+		pushSnap(to, nTo, L, s.group);
 		memcpy(L->px, s.px, CW * CH * 4);
 		free(s.px);
 		uploadLayer(L);
-		active = L;
+		if (!done) active = L;
 		unsaved = true;
-		return true;
+		anyDrawn = true;
+		done = true;
+		group = s.group;
 	}
-	return false;
+	return done;
+}
+
+// Vacía una capa o todas; se deshace con un solo L.
+static bool layerEmpty(Layer* L) {
+	for (int i = 0; i < CW * CH; i++) if (L->px[i] & 0xFF) return false;
+	return true;
+}
+static bool clearLayers(bool all) {
+	bool any = false;
+	for (int i = 0; i < nLayers; i++) if ((all || layers[i] == active) && !layerEmpty(layers[i])) { any = true; break; }
+	if (!any) return false;
+	int g = ++snapGroup;
+	for (int i = 0; i < nLayers; i++) {
+		Layer* L = layers[i];
+		if ((!all && L != active) || layerEmpty(L)) continue;
+		pushSnap(undoStack, &nUndo, L, g);
+		memset(L->px, 0, CW * CH * 4);
+		uploadLayer(L);
+	}
+	clearStack(redoStack, &nRedo);
+	unsaved = true;
+	return true;
 }
 
 static void dropSnapsOf(int id) {
@@ -882,11 +916,11 @@ static void drawShapePreview(float ox, float oy, float sc) {
 }
 
 // ================================================================ barra de herramientas
-#define NUM_TOOLS 8
-static Rect toolRect(int i) { Rect r = { 2 + i * 39.5f, BAR_Y, 37, 42 }; return r; }
-static const StrId TOOL_LABELS[NUM_TOOLS] = { S_T_PEN, S_T_ERASER, S_T_FILL, S_T_COLOR, S_T_SIZE, S_T_LAYERS, S_T_UNDO, S_T_MENU };
+#define NUM_TOOLS 9
+static Rect toolRect(int i) { Rect r = { 1.5f + i * 35.2f, BAR_Y, 34, 42 }; return r; }
+static const StrId TOOL_LABELS[NUM_TOOLS] = { S_T_PEN, S_T_ERASER, S_T_FILL, S_T_COLOR, S_T_SIZE, S_T_LAYERS, S_T_UNDO, S_T_CLEAR, S_T_MENU };
 static const int TOOL_ICONS[NUM_TOOLS] = { icons_pencil_idx, icons_eraser_idx, icons_bucket_idx, icons_palette_idx,
-                                           icons_size_idx, icons_layers_idx, icons_undo_idx, icons_menu_idx };
+                                           icons_size_idx, icons_layers_idx, icons_undo_idx, icons_trash_idx, icons_menu_idx };
 
 static void drawToolbar(void) {
 	C2D_DrawRectangle(0, VIEW_H, 0.5f, BOT_W, 240 - VIEW_H, C_BAR_T, C_BAR_T, C_BAR_B, C_BAR_B);
@@ -896,7 +930,7 @@ static void drawToolbar(void) {
 		Rect r = toolRect(i);
 		bool sel = (i == 0 && tool == TOOL_PEN) || (i == 1 && tool == TOOL_ERASER) || (i == 2 && tool == TOOL_FILL) ||
 		           (i == 3 && overlay == OV_COLORS) || (i == 4 && overlay == OV_SIZES) ||
-		           (i == 5 && overlay == OV_LAYERS) || (i == 7 && overlay == OV_MENU);
+		           (i == 5 && overlay == OV_LAYERS) || (i == 7 && confirming(CONFIRM_ALL)) || (i == 8 && overlay == OV_MENU);
 		bool p = pressed(r);
 		float oy = p ? 1 : 0;
 		if (sel) rrectBordered(r.x, r.y + oy, r.w, r.h, 8, C_SEL_LINE, C_SEL_T, C_SEL_B);
@@ -1004,11 +1038,14 @@ static Rect layerMinus(int row) { Rect r = layerRow(row); r.x = r.x + r.w - 52; 
 static Rect layerPlus(int row) { Rect r = layerRow(row); r.x = r.x + r.w - 26; r.w = 26; return r; }
 static Rect btnNew(void) { Rect r = { panelRect.x + panelRect.w - 92, panelRect.y + 2, 30, 24 }; return r; }
 static Rect btnDel(void) { Rect r = { panelRect.x + panelRect.w - 62, panelRect.y + 2, 30, 24 }; return r; }
+static Rect btnClear(void) { Rect r = { panelRect.x + panelRect.w - 122, panelRect.y + 2, 30, 24 }; return r; }
 
 static void drawLayersPanel(void) {
 	panel(T(S_T_LAYERS), icons_layers_idx);
 	drawPanelClose();
-	Rect n = btnNew(), d = btnDel();
+	Rect n = btnNew(), d = btnDel(), c = btnClear();
+	if (confirming(CONFIRM_LAYER)) rrect(c.x, c.y, c.w, c.h, 6, C_ROW_SEL, C_ROW_SEL);
+	drawIcon(icons_eraser_idx, c.x + c.w / 2, c.y + c.h / 2 + pressed(c), 20);
 	drawIcon(icons_plus_idx, n.x + n.w / 2, n.y + n.h / 2 + pressed(n), 20);
 	drawIcon(icons_trash_idx, d.x + d.w / 2, d.y + d.h / 2 + pressed(d), 20);
 	drawText(T(S_NEAR), panelRect.x + panelRect.w - 12, 30, 0.34f, C_TEXT2, C2D_AlignRight);
@@ -1057,11 +1094,11 @@ static void drawLayersPanel(void) {
 
 // ---------------------------------------------------------------- menú
 #define MENU_N 6
-#define MENU2_N 5
+#define MENU2_N 6
 static Rect menuBtn(int i) { Rect r = { 18, 35 + i * 25, 136, 23 }; return r; }
 static Rect menu2Btn(int i) { Rect r = { 162, 35 + i * 25, 140, 23 }; return r; }
 static const int MENU_ICONS[MENU_N] = { icons_save_idx, icons_paper_idx, icons_newdoc_idx, icons_upload_idx, icons_globe_idx, icons_exit_idx };
-static const int MENU2_ICONS[MENU2_N] = { icons_save_idx, icons_camera_idx, icons_depth_idx, icons_key_idx, icons_help_idx };
+static const int MENU2_ICONS[MENU2_N] = { icons_save_idx, icons_camera_idx, icons_depth_idx, icons_key_idx, icons_help_idx, icons_trash_idx };
 
 static void drawMenuPanel(void) {
 	panel(T(S_T_MENU), icons_menu_idx);
@@ -1078,9 +1115,9 @@ static void drawMenuPanel(void) {
 			C2D_DrawCircleSolid(r.x + r.w - 12, r.y + r.h / 2, 0.5f, 5, rgbaToC2D(PAPERS[paper].rgba, 0xFF));
 		}
 	}
-	const StrId l2[MENU2_N] = { S_EXPORT, S_CAMERA, wiggleOn ? S_WIGGLE_ON : S_WIGGLE_OFF, S_MY_CODE, S_HELP };
-	for (int i = 0; i < MENU2_N; i++) button(menu2Btn(i), MENU2_ICONS[i], T(l2[i]), i == 2 && wiggleOn, 2);
-	drawTextFit(T(S_WIGGLE_HINT), 232, 166, 0.36f, 136, C_TEXT2, C2D_AlignCenter);
+	bool sure = confirming(CONFIRM_ALL);
+	const StrId l2[MENU2_N] = { S_EXPORT, S_CAMERA, wiggleOn ? S_WIGGLE_ON : S_WIGGLE_OFF, S_MY_CODE, S_HELP, sure ? S_SURE : S_CLEAR_ALL };
+	for (int i = 0; i < MENU2_N; i++) button(menu2Btn(i), MENU2_ICONS[i], T(l2[i]), (i == 2 && wiggleOn) || (i == 5 && sure), 2);
 }
 
 static void drawHelpPanel(void) {
@@ -1296,6 +1333,12 @@ int main(void) {
 #elif defined(TEST_SCREEN) && TEST_SCREEN == 14
 	openGallery();
 	gTab = 0;
+#elif defined(TEST_SCREEN) && TEST_SCREEN == 15
+	overlay = OV_MENU; confirmWhat = CONFIRM_ALL; confirmUntil = osGetTime() + 600000;
+#elif defined(TEST_SCREEN) && TEST_SCREEN == 20
+	confirmWhat = CONFIRM_ALL; confirmUntil = osGetTime() + 600000; showToast(T(S_CLEAR_ALL_ASK)); toastUntil = osGetTime() + 600000;
+#elif defined(TEST_SCREEN) && TEST_SCREEN == 16
+	overlay = OV_LAYERS; confirmWhat = CONFIRM_LAYER; confirmUntil = osGetTime() + 600000;
 #endif
 
 	bool drawing = false;
@@ -1313,6 +1356,20 @@ int main(void) {
 		static int testFrames = 0;
 #if TEST_SCREEN == 10
 		if (testFrames == 400) gRemix();
+#endif
+#if TEST_SCREEN == 17 || TEST_SCREEN == 18 || TEST_SCREEN == 19
+		{   // 17: borrar todo · 18: borrar todo y deshacer · 19: vaciar la capa activa y deshacer
+			static int before = -1, afterClear = -1, afterUndo = -1;
+			int f = testFrames;
+			if (f == 100 || f == 300 || f == 470) {
+				int n = 0; for (int i = 0; i < nLayers; i++) if (!layerEmpty(layers[i])) n++;
+				if (f == 100) before = n; else if (f == 300) afterClear = n; else afterUndo = n;
+			}
+			if (f == 200) { if (TEST_SCREEN == 19) active = layers[nLayers - 1]; clearLayers(TEST_SCREEN != 19); showToast(T(TEST_SCREEN == 19 ? S_LAYER_CLEARED : S_ALL_CLEARED)); }
+			if (f == 400 && TEST_SCREEN != 17) restore(undoStack, &nUndo, redoStack, &nRedo);
+			if (f == 475) { FILE* tf = fopen("sdmc:/3ds/Dibujo3D/test_clear.txt", "w"); if (tf) { fprintf(tf, "capas=%d con_dibujo: antes=%d tras_borrar=%d tras_deshacer=%d undo=%d\n", nLayers, before, afterClear, afterUndo, nUndo); fclose(tf); } }
+			if (TEST_SCREEN == 17 && f == 380) showToast(T(S_ALL_CLEARED));
+		}
 #endif
 #if TEST_SCREEN == 8
 		if (testFrames == 600) {   // después de la captura: la captura muestra la vista previa
@@ -1494,7 +1551,13 @@ int main(void) {
 						case 4: overlay = overlay == OV_SIZES ? OV_NONE : OV_SIZES; break;
 						case 5: overlay = overlay == OV_LAYERS ? OV_NONE : OV_LAYERS; break;
 						case 6: if (restore(undoStack, &nUndo, redoStack, &nRedo)) play(SND_TICK); else errorToast(T(S_NOTHING_UNDO)); break;
-						case 7: overlay = overlay == OV_MENU ? OV_NONE : OV_MENU; break;
+						case 7:
+							if (confirming(CONFIRM_ALL)) {
+								confirmWhat = CONFIRM_NONE;
+								if (clearLayers(true)) { overlay = OV_NONE; showToast(T(S_ALL_CLEARED)); play(SND_CLOSE); } else play(SND_ERROR);
+							} else { confirmWhat = CONFIRM_ALL; confirmUntil = osGetTime() + 3000; showToast(T(S_CLEAR_ALL_ASK)); play(SND_TICK); }
+							break;
+						case 8: overlay = overlay == OV_MENU ? OV_NONE : OV_MENU; break;
 					}
 				}
 			} else if (overlay != OV_NONE && TAP(panelClose())) {
@@ -1524,6 +1587,13 @@ int main(void) {
 				}
 				if (TAP(btnNew())) { int before = nLayers; addLayer(); play(nLayers > before ? SND_OPEN : SND_ERROR); handled = true; }
 				if (TAP(btnDel())) { int before = nLayers; deleteActive(); play(nLayers < before ? SND_CLOSE : SND_ERROR); handled = true; }
+				if (TAP(btnClear())) {
+					if (confirming(CONFIRM_LAYER)) {
+						confirmWhat = CONFIRM_NONE;
+						if (clearLayers(false)) { showToast(T(S_LAYER_CLEARED)); play(SND_CLOSE); } else play(SND_ERROR);
+					} else { confirmWhat = CONFIRM_LAYER; confirmUntil = osGetTime() + 3000; showToast(T(S_CLEAR_ASK)); play(SND_TICK); }
+					handled = true;
+				}
 			} else if (overlay == OV_MENU) {
 				if (TAP(menuBtn(0))) { bool ok = saveDrawing(); showToast(T(ok ? S_SAVED : S_SAVE_FAILED)); play(ok ? SND_OPEN : SND_ERROR); handled = true; }
 				if (TAP(menuBtn(1))) { paper = (paper + 1) % NUM_PAPERS; unsaved = true; play(SND_TICK); handled = true; }
@@ -1538,7 +1608,14 @@ int main(void) {
 					handled = true;
 				}
 				if (TAP(menu2Btn(1))) { openCamera(); handled = true; }
-				if (TAP(menu2Btn(2))) { wiggleOn = !wiggleOn; saveSettings(); play(SND_TICK); handled = true; }
+				if (TAP(menu2Btn(2))) { wiggleOn = !wiggleOn; saveSettings(); play(SND_TICK); if (wiggleOn) showToast(T(S_WIGGLE_HINT)); handled = true; }
+				if (TAP(menu2Btn(5))) {
+					if (confirming(CONFIRM_ALL)) {
+						confirmWhat = CONFIRM_NONE;
+						if (clearLayers(true)) { overlay = OV_NONE; showToast(T(S_ALL_CLEARED)); play(SND_CLOSE); } else play(SND_ERROR);
+					} else { confirmWhat = CONFIRM_ALL; confirmUntil = osGetTime() + 3000; play(SND_TICK); }
+					handled = true;
+				}
 				if (TAP(menu2Btn(3))) { overlay = OV_CODE; handled = true; }
 				if (TAP(menu2Btn(4))) { overlay = OV_HELP; handled = true; }
 			} else if (overlay == OV_CODE) {

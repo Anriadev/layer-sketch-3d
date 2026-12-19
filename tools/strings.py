@@ -230,21 +230,21 @@ S["ru"] = dict(
     T_PEN="Карандаш", T_ERASER="Ластик", T_FILL="Заливка", T_COLOR="Цвет", T_SIZE="Толщина", T_LAYERS="Слои", T_UNDO="Отмена", T_MENU="Меню",
     TAP_SIZE="Выберите толщину", NEAR="ближе", FAR="дальше", LAYER_N="Слой %d", HIDDEN_SUFFIX="  (скрыт)",
     SAVE="Сохранить", PAPER_FMT="Бумага: %s", NEW="Новый рисунок", SURE="Уверены?", PUBLISH="Опубликовать", EXIT="Выход",
-    PAPER0="Белая", PAPER1="Кремовая", PAPER2="Голубая", PAPER3="Серая", PAPER4="Тёмная", PAPER5="Чёрная",
+    PAPER0="Белая", PAPER1="Кремовая", PAPER2="Голубая", PAPER3="Серая", PAPER4="Темная", PAPER5="Черная",
     H_LAYER="сменить слой", H_DEPTH="ближе / дальше", H_UNDO="отменить / вернуть", H_PEN="карандаш / ластик",
     H_HIDE="скрыть слой", H_DIM="приглушить другие", H_3D1="Поднимите ползунок 3D,", H_3D2="чтобы увидеть глубину.", H_SAVE="Сохраняется при выходе.",
     W_1="Рисуйте стилусом внизу.", W_2="У каждого слоя своя глубина.", W_3="Поднимите ползунок 3D.",
-    MAX_LAYERS="Не больше 6 слоёв", NO_MEMORY="Недостаточно памяти", KEEP_ONE="Должен остаться один слой", LAYER_DELETED="Слой удалён",
+    MAX_LAYERS="Не больше 6 слоев", NO_MEMORY="Недостаточно памяти", KEEP_ONE="Должен остаться один слой", LAYER_DELETED="Слой удален",
     LOADED="Прошлый рисунок загружен", NOTHING_UNDO="Нечего отменять", NOTHING_REDO="Нечего возвращать",
     LAYER_VISIBLE="Слой виден", LAYER_HIDDEN="Слой скрыт", DIM_ON="Другие слои приглушены", DIM_OFF="Все слои видны",
     LAYER_IS_HIDDEN="Этот слой скрыт (Y)", SAVED="Сохранено на SD-карту", SAVE_FAILED="Не удалось сохранить", NEW_DONE="Новый рисунок",
-    NET_INIT_FAIL="Не удалось запустить сеть", WAIT_CONN="Подождите, идёт соединение", DRAW_FIRST="Сначала нарисуйте что-нибудь",
+    NET_INIT_FAIL="Не удалось запустить сеть", WAIT_CONN="Подождите, идет соединение", DRAW_FIRST="Сначала нарисуйте что-нибудь",
     TITLE_HINT="Назовите свой рисунок", CANCEL="Отмена", PUBLISH_FAIL="Не удалось опубликовать",
     PREPARING="Подготовка…", PUBLISHING_FMT="Публикация… %d%%", WAITING_SERVER="Ожидание сервера…",
     TAB_NEW="Новые", TAB_TOP="Лучшие", TAB_MINE="Мои", GALLERY_MEM="Недостаточно памяти для галереи",
-    PUBLISHED="Опубликовано в Sketch Plaza!", THANKS_REPORT="Спасибо, мы проверим", DRAWING_DELETED="Рисунок удалён",
+    PUBLISHED="Опубликовано в Sketch Plaza!", THANKS_REPORT="Спасибо, мы проверим", DRAWING_DELETED="Рисунок удален",
     NOW="только что", AGO_MIN="%d мин. назад", AGO_H="%d ч назад", AGO_D="%d дн. назад", AGO_MONTH1="1 мес. назад", AGO_MONTHS="%d мес. назад",
-    LOADING="Загрузка…", CANT_CONNECT="Нет соединения", NONE_MINE="Вы ещё ничего не опубликовали", NONE="Рисунков пока нет",
+    LOADING="Загрузка…", CANT_CONNECT="Нет соединения", NONE_MINE="Вы еще ничего не опубликовали", NONE="Рисунков пока нет",
     TAP_RETRY="Коснитесь вкладки, чтобы повторить", HIDDEN_BADGE="Скрыт", PREV="Пред.", NEXT="След.", STAR="Звезда",
     LIKED="Нравится!", DELETE="Удалить", REPORT="Жалоба", BACK="Назад", PAGE_FMT="Страница %d",
     PICK_BELOW="Выберите рисунок внизу", FROM_OTHERS="3D-рисунки с других консолей", BY_FMT="%s · %s",
@@ -470,11 +470,11 @@ _NEW = {
        "Hulp", "Penseel", "Vorm", "Dekking", "Beweeg met de Circle Pad of B + slepen",
        "Remix", "Remix klaar: je kunt hem bewerken", "Wacht tot de tekening geladen is", "remix van %s",
        "Uitdaging", "Weekuitdaging: %s", "Uitdaging", "Titel (uitdaging: %s)", "Nog niemand heeft de uitdaging getekend", "Haal een laag weg voor de foto"],
-"ru": ["Мои рисунки", "Открыть", "Копия", "Новый", "Сохранённых рисунков пока нет", "Открыт", "Рисунок скопирован", "Рисунок открыт",
-       "Нажмите ещё раз или A, чтобы открыть", "Рисунок %d",
+"ru": ["Мои рисунки", "Открыть", "Копия", "Новый", "Сохраненных рисунков пока нет", "Открыт", "Рисунок скопирован", "Рисунок открыт",
+       "Нажмите еще раз или A, чтобы открыть", "Рисунок %d",
        "Экспорт фото", "Сохранено: 3D-фото (Камера) и PNG", "Не удалось экспортировать", "Фото-фон", "Снять",
        "Наведите внешние камеры", "Камера недоступна", "Фото добавлено как фоновый слой",
-       "Мой код", "Ваш код Sketch Plaza", "Запишите и никому не давайте:", "он вернёт ваши публикации на другой SD.",
+       "Мой код", "Ваш код Sketch Plaza", "Запишите и никому не давайте:", "он вернет ваши публикации на другой SD.",
        "Другой код", "Введите код (32 символа)", "Код восстановлен", "Неверный код",
        "Помощь", "Кисть", "Форма", "Прозрачность", "Двигайте Circle Pad или B + перетаскивание",
        "Ремикс", "Ремикс готов: можно редактировать", "Подождите загрузки рисунка", "ремикс %s",
@@ -519,3 +519,43 @@ _NEW = {
 for _l, _v in _NEW.items():
     assert len(_v) == len(_K), (_l, len(_v))
     S[_l].update(dict(zip(_K, _v)))
+
+# Vaciar capa y borrar todo
+_K2 = ["CLEAR_ASK", "LAYER_CLEARED", "CLEAR_ALL", "ALL_CLEARED"]
+_CLR = {
+"es": ["Toca otra vez para vaciar la capa", "Capa vaciada (L para deshacer)", "Borrar todo", "Todo borrado (L para deshacer)"],
+"en": ["Tap again to clear the layer", "Layer cleared (L to undo)", "Clear all", "All cleared (L to undo)"],
+"ja": ["もう一度タッチでレイヤーを消去", "レイヤーを消去 (Lで元に戻す)", "すべて消す", "すべて消去 (Lで元に戻す)"],
+"fr": ["Touche encore pour vider le calque", "Calque vidé (L pour annuler)", "Tout effacer", "Tout effacé (L pour annuler)"],
+"de": ["Nochmal tippen zum Leeren", "Ebene geleert (L: Rückgängig)", "Alles löschen", "Alles gelöscht (L: Rückgängig)"],
+"it": ["Tocca ancora per svuotare il livello", "Livello svuotato (L per annullare)", "Cancella tutto", "Tutto cancellato (L per annullare)"],
+"zh": ["再点一次清空图层", "图层已清空 (按L撤销)", "全部清除", "已全部清除 (按L撤销)"],
+"ko": ["한 번 더 터치하면 레이어를 비워요", "레이어를 비웠어요 (L로 되돌리기)", "모두 지우기", "모두 지웠어요 (L로 되돌리기)"],
+"nl": ["Tik nogmaals om de laag te legen", "Laag geleegd (L om te herstellen)", "Alles wissen", "Alles gewist (L om te herstellen)"],
+"pt": ["Toca outra vez para limpar a camada", "Camada limpa (L para desfazer)", "Apagar tudo", "Tudo apagado (L para desfazer)"],
+"ru": ["Нажми еще раз, чтобы очистить слой", "Слой очищен (L: отменить)", "Стереть все", "Все стерто (L: отменить)"],
+"tw": ["再點一次清空圖層", "圖層已清空 (按L復原)", "全部清除", "已全部清除 (按L復原)"],
+}
+for _l, _v in _CLR.items():
+    assert len(_v) == len(_K2), (_l, len(_v))
+    S[_l].update(dict(zip(_K2, _v)))
+
+# Botón "Borrar todo" de la barra principal (etiqueta corta) y su confirmación
+_K3 = ["T_CLEAR", "CLEAR_ALL_ASK"]
+_CLR2 = {
+"es": ["Borrar", "Toca otra vez para borrar todo"],
+"en": ["Clear", "Tap again to clear everything"],
+"ja": ["全消去", "もう一度タッチですべて消す"],
+"fr": ["Effacer", "Touche encore pour tout effacer"],
+"de": ["Leeren", "Nochmal tippen, um alles zu löschen"],
+"it": ["Svuota", "Tocca ancora per cancellare tutto"],
+"zh": ["清空", "再点一次全部清除"],
+"ko": ["비우기", "한 번 더 터치하면 모두 지워요"],
+"nl": ["Wissen", "Tik nogmaals om alles te wissen"],
+"pt": ["Apagar", "Toca outra vez para apagar tudo"],
+"ru": ["Стереть", "Нажми еще раз, чтобы стереть все"],
+"tw": ["清空", "再點一次全部清除"],
+}
+for _l, _v in _CLR2.items():
+    assert len(_v) == len(_K3), (_l, len(_v))
+    S[_l].update(dict(zip(_K3, _v)))

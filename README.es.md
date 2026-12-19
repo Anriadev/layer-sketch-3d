@@ -68,7 +68,7 @@ el 3D apagado):
 
 - Hasta **6 capas**, cada una con su profundidad (− / +).
 - Mostrar u ocultar una capa con el ojo.
-- Añadir y borrar capas.
+- Añadir y borrar capas, y **vaciar** la capa activa (botón de la goma, tocando dos veces).
 - Mientras dibujas, la capa activa se ve normal y las demás atenuadas (SELECT cambia esto).
 - Con el Circle Pad o la cruceta arriba/abajo cambias de capa sin abrir el panel.
 
@@ -84,6 +84,7 @@ el 3D apagado):
 - **Opacidad** 25 / 50 / 75 / 100 %. Los trazos semitransparentes no se oscurecen donde
   se cruzan consigo mismos.
 - Goma, cubo de relleno, deshacer y rehacer (L / R).
+- Botón **Borrar** (papelera) en la barra: vacía todas las capas al tocarlo dos veces, y con un solo L vuelve todo.
 
 <br clear="right">
 

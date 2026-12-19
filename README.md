@@ -57,10 +57,10 @@ Got red/cyan glasses? This is the anaglyph view, also available on the website:
 
 | | |
 |---|---|
-| <img src="docs/img/capas_panel.png" width="280"> | **Layers** — up to 6, each with its own depth (− / +), show/hide, add/delete. The active layer is shown normally and the others dimmed (toggle with SELECT). |
-| <img src="docs/img/pincel.png" width="280"> | **Brush** — 6 sizes; freehand, line, rectangle and oval (previewed in 3D while you drag); 25/50/75/100 % opacity without darker overlaps. Eraser, fill bucket, undo/redo (L/R). |
+| <img src="docs/img/capas_panel.png" width="280"> | **Layers** — up to 6, each with its own depth (− / +), show/hide, add/delete, and clear a layer (eraser button, tap twice). The active layer is shown normally and the others dimmed (toggle with SELECT). |
+| <img src="docs/img/pincel.png" width="280"> | **Brush** — 6 sizes; freehand, line, rectangle and oval (previewed in 3D while you drag); 25/50/75/100 % opacity without darker overlaps. Eraser, fill bucket, undo/redo (L/R). The **Clear** button on the toolbar (trash can) wipes every layer after a second tap, and one L brings it all back. |
 | <img src="docs/img/colores.png" width="280"> | **Color and paper** — 32-color palette and 6 paper colors (white, cream, sky, gray, night, black). Zoom x1/x2/x4 with ZL/ZR; pan with the Circle Pad, C-stick or B + drag. |
-| <img src="docs/img/menu.png" width="280"> | **Menu** — Save, Paper, My drawings, Publish, Sketch Plaza, Export photo, Background photo, Wiggle, My code and Help. |
+| <img src="docs/img/menu.png" width="280"> | **Menu** — Save, Paper, My drawings, Publish, Sketch Plaza, Export photo, Background photo, Wiggle, My code, Help and Clear all. |
 | <img src="docs/img/mis_dibujos.png" width="280"> | **My drawings** — all your drawings with thumbnails and a 3D preview: open, new, duplicate, delete. Stored in `/3ds/Dibujo3D/dibujos/`. |
 | <img src="docs/img/camara.png" width="280"> | **Background photo** — frame the shot with the two outer cameras (in 3D on the top screen), take the photo and it becomes the back layer. D-pad up/down adjusts brightness. |
 
