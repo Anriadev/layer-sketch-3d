@@ -105,7 +105,17 @@ with **Use another code** to get your drawings back.
 
 ## Install
 
-You need a console running **Luma3DS**. Get the latest version from **[Releases](../../releases)**:
+You need a console running **Luma3DS**.
+
+<img src="docs/img/qr_fbi.png" width="240" align="right" alt="QR code to install with FBI">
+
+**Easiest: scan the QR code.** Open **FBI** (with internet access), go to
+**Remote Install → Scan QR Code** and point the camera at this code. It always points to the
+**latest version**, so it works for updates too.
+
+<br clear="right">
+
+Or get the files from **[Releases](../../releases)**:
 
 - **`LayerSketch3D.cia`** — install with **FBI**; it shows up on the HOME Menu with its icon, banner and jingle.
 - **`LayerSketch3D.3dsx`** — copy to `/3ds/` on the SD card and open it from the **Homebrew Launcher**.

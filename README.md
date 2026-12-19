@@ -217,6 +217,20 @@ con **Usar otro código** y recuperas tus publicaciones. No lo compartas.
 
 Necesitas una consola con **Luma3DS** (cualquier New 3DS, 3DS, 2DS o New 2DS).
 
+### Con un código QR (lo más fácil)
+
+<img src="docs/img/qr_fbi.png" width="260" align="right" alt="QR para instalar con FBI">
+
+1. Abre **FBI** en la consola (necesita conexión a internet).
+2. Entra en **Remote Install → Scan QR Code**.
+3. Apunta la cámara al código y acepta la instalación.
+
+El código lleva siempre a la **última versión**, así que también sirve para actualizar.
+
+<br clear="right">
+
+### Descargando los archivos
+
 Descarga la última versión desde **[Releases](../../releases)**:
 
 - **`LayerSketch3D.cia`**: instálalo con **FBI**. Aparece en el menú HOME con su icono,
