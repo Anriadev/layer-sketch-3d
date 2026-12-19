@@ -5,297 +5,150 @@
 <h1 align="center">Layer Sketch 3D</h1>
 
 <p align="center">
-  <b>Dibuja por capas en 3D estereoscópico en tu Nintendo 3DS y compártelo en Sketch Plaza.</b><br>
-  Homebrew para New 3DS / 3DS / 2DS con Luma3DS · 12 idiomas · por <b>/anriadev</b>
+  <b>Draw in layers in stereoscopic 3D on your Nintendo 3DS and share it on Sketch Plaza.</b><br>
+  Homebrew for New 3DS / 3DS / 2DS with Luma3DS · 12 languages · by <b>/anriadev</b>
 </p>
 
 <p align="center">
-  <a href="README.en.md">English</a> ·
-  <a href="#instalar">Instalar</a> ·
-  <a href="#cómo-funciona">Cómo funciona</a> ·
-  <a href="#funciones">Funciones</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#features">Features</a> ·
   <a href="#sketch-plaza">Sketch Plaza</a> ·
-  <a href="#compilar">Compilar</a>
+  <a href="#building">Building</a>
 </p>
 
 <p align="center">
-  <img src="docs/img/principal.png" width="360" alt="Pantalla principal">
+  <img src="docs/img/principal.png" width="360" alt="Main screen">
 </p>
 
----
+> The screenshots show the Spanish interface; the app switches automatically to your console's language.
 
-## ¿Qué es?
+## What is it?
 
-Layer Sketch 3D es una app de dibujo pensada para la pantalla 3D de la 3DS. Dibujas con el
-lápiz táctil en la pantalla de abajo y ves el resultado **en 3D de verdad** en la de arriba.
+Layer Sketch 3D is a drawing app made for the 3DS's 3D screen. You draw with the stylus on
+the bottom screen and see the result **in real 3D** on the top screen.
 
-La idea es la de los dioramas o los dibujos animados antiguos: cada **capa** es una hoja
-transparente que colocas más cerca o más lejos de ti. Las montañas al fondo, la casa en
-medio, las flores delante… y al subir el regulador 3D cada cosa aparece a su distancia.
+Think of a diorama or old-school animation cels: each **layer** is a transparent sheet you
+place closer or farther away. Mountains in the back, a house in the middle, flowers up
+front… raise the 3D slider and everything pops out at its own distance.
 
-Cuando terminas puedes guardarlo, exportarlo como **foto 3D** para la app Cámara de Nintendo
-o publicarlo en **Sketch Plaza**, la galería de la comunidad, donde otros lo ven en 3D desde
-su consola o desde el navegador.
+When you're done you can save it, export it as a **3D photo** for Nintendo's Camera app, or
+publish it on **Sketch Plaza**, the community gallery, where others can view it in 3D from
+their console or a web browser.
 
-## Cómo funciona
+## How it works
 
-Cada dibujo tiene hasta 6 capas. Cada capa tiene una **profundidad** de −5 (muy al fondo)
-a +5 (saliendo de la pantalla).
+Each drawing has up to 6 layers. Each layer has a **depth** from −5 (far back) to +5
+(popping out of the screen).
 
-<p align="center">
-  <img src="docs/img/capas.png" width="720" alt="Las capas del dibujo separadas por profundidad">
-</p>
+<p align="center"><img src="docs/img/capas.png" width="720" alt="Layers separated by depth"></p>
 
-La consola muestra una imagen distinta a cada ojo, desplazando cada capa según su
-profundidad. Así se ve en movimiento (el **modo balanceo**, el que usan la 2DS o la 3DS con
-el 3D apagado):
+The console shows a different image to each eye, shifting each layer by its depth. Here it
+is in motion (the **wiggle mode** used on a 2DS or with the 3D slider off):
 
-<p align="center">
-  <img src="docs/img/balanceo.gif" width="480" alt="El dibujo con el balanceo 3D">
-</p>
+<p align="center"><img src="docs/img/balanceo.gif" width="480" alt="Wiggle 3D"></p>
 
-¿Tienes gafas rojo/cian? Así se ve en anaglifo, el mismo modo que tiene la web:
+Got red/cyan glasses? This is the anaglyph view, also available on the website:
 
-<p align="center">
-  <img src="docs/img/anaglifo.png" width="480" alt="El dibujo en anaglifo rojo/cian">
-</p>
+<p align="center"><img src="docs/img/anaglifo.png" width="480" alt="Red/cyan anaglyph"></p>
 
-## Funciones
-
-### Capas
-
-<img src="docs/img/capas_panel.png" width="300" align="right" alt="Panel de capas">
-
-- Hasta **6 capas**, cada una con su profundidad (− / +).
-- Mostrar u ocultar una capa con el ojo.
-- Añadir y borrar capas.
-- Mientras dibujas, la capa activa se ve normal y las demás atenuadas (SELECT cambia esto).
-- Con el Circle Pad o la cruceta arriba/abajo cambias de capa sin abrir el panel.
-
-<br clear="right">
-
-### Pincel, formas y opacidad
-
-<img src="docs/img/pincel.png" width="300" align="right" alt="Panel del pincel">
-
-- **6 grosores**, del trazo fino al rotulador gordo.
-- **Formas**: trazo libre, línea, rectángulo y óvalo. Mientras arrastras ves la forma en 3D
-  arriba, y al soltar se dibuja.
-- **Opacidad** 25 / 50 / 75 / 100 %. Los trazos semitransparentes no se oscurecen donde
-  se cruzan consigo mismos.
-- Goma, cubo de relleno, deshacer y rehacer (L / R).
-
-<br clear="right">
-
-### Color y papel
-
-<img src="docs/img/colores.png" width="300" align="right" alt="Paleta de colores">
-
-- Paleta de **32 colores**.
-- 6 tipos de **papel** de fondo: blanco, crema, cielo, gris, noche y negro (Menú → Papel).
-
-<br clear="right">
-
-### Zoom
-
-- **x1 / x2 / x4** con el botón del lienzo o con ZL / ZR.
-- Con zoom te mueves con el Circle Pad, el C-stick o **B + arrastrar** con el lápiz.
-
-### Menú
-
-<img src="docs/img/menu.png" width="300" align="right" alt="Menú">
+## Features
 
 | | |
 |---|---|
-| **Guardar** | Guarda el dibujo (también se guarda solo al salir) |
-| **Papel** | Cambia el color de fondo |
-| **Mis dibujos** | Todos tus dibujos |
-| **Publicar** | Sube el dibujo a Sketch Plaza |
-| **Sketch Plaza** | La galería de la comunidad |
-| **Exportar foto** | PNG + foto 3D (.MPO) |
-| **Foto de fondo** | Usa las cámaras de la consola |
-| **Balanceo** | 3D en movimiento sin regulador 3D |
-| **Mi código** | Copia de seguridad de tu identidad |
-| **Ayuda** | Controles |
+| <img src="docs/img/capas_panel.png" width="280"> | **Layers** — up to 6, each with its own depth (− / +), show/hide, add/delete. The active layer is shown normally and the others dimmed (toggle with SELECT). |
+| <img src="docs/img/pincel.png" width="280"> | **Brush** — 6 sizes; freehand, line, rectangle and oval (previewed in 3D while you drag); 25/50/75/100 % opacity without darker overlaps. Eraser, fill bucket, undo/redo (L/R). |
+| <img src="docs/img/colores.png" width="280"> | **Color and paper** — 32-color palette and 6 paper colors (white, cream, sky, gray, night, black). Zoom x1/x2/x4 with ZL/ZR; pan with the Circle Pad, C-stick or B + drag. |
+| <img src="docs/img/menu.png" width="280"> | **Menu** — Save, Paper, My drawings, Publish, Sketch Plaza, Export photo, Background photo, Wiggle, My code and Help. |
+| <img src="docs/img/mis_dibujos.png" width="280"> | **My drawings** — all your drawings with thumbnails and a 3D preview: open, new, duplicate, delete. Stored in `/3ds/Dibujo3D/dibujos/`. |
+| <img src="docs/img/camara.png" width="280"> | **Background photo** — frame the shot with the two outer cameras (in 3D on the top screen), take the photo and it becomes the back layer. D-pad up/down adjusts brightness. |
 
-<br clear="right">
-
-### Mis dibujos
-
-<img src="docs/img/mis_dibujos.png" width="300" align="right" alt="Mis dibujos">
-
-Todos tus dibujos con miniatura. Arriba ves en 3D el que tienes seleccionado.
-Puedes **abrir**, crear uno **nuevo**, **duplicar** y **borrar** (pide confirmación).
-
-Se guardan en la SD, en `/3ds/Dibujo3D/dibujos/`.
-
-<br clear="right">
-
-### Foto de fondo con la cámara 3D
-
-<img src="docs/img/camara.png" width="300" align="right" alt="Cámara">
-
-Encuadra con las dos cámaras de fuera (lo ves en 3D en la pantalla de arriba) y pulsa
-**Hacer foto** o A: la foto pasa a ser la capa del fondo (profundidad −5) para dibujar
-encima. Con la cruceta arriba/abajo subes o bajas el brillo.
-
-> La foto entra como una imagen plana (de la cámara izquierda). El 3D lo ponen tus capas
-> delante de ella.
-
-<br clear="right">
-
-### Exportar foto
-
-**Menú → Exportar foto** guarda dos archivos en la SD:
-
-- un **PNG** de 400×240 en `/3ds/Dibujo3D/fotos/`;
-- una **foto 3D (.MPO)** de 640×480 en `/DCIM/100LSK3D/`, el formato de las fotos 3D de la
-  consola. También se abre en visores 3D del PC o del móvil.
-
-### Modo balanceo (2DS y 3D apagado)
-
-Si el regulador 3D está abajo o tu consola es una 2DS, las capas se mecen suavemente de
-lado a lado para que se note la profundidad (como el GIF de arriba). Se activa y desactiva
-en el menú.
-
-### Idiomas
-
-La app usa automáticamente el idioma de tu consola: español, inglés, japonés, francés,
-alemán, italiano, neerlandés, portugués, ruso, coreano, chino simplificado y chino
-tradicional.
+- **Export photo** saves a 400×240 **PNG** to `/3ds/Dibujo3D/fotos/` and a 640×480 **3D photo (.MPO)** to `/DCIM/100LSK3D/`.
+- **Wiggle mode**: with the 3D slider down or on a 2DS, the layers sway gently so you can still see the depth.
+- **Languages**: Spanish, English, Japanese, French, German, Italian, Dutch, Portuguese, Russian, Korean, Simplified and Traditional Chinese — picked from the console settings.
 
 ## Sketch Plaza
 
-<img src="docs/img/sketch_plaza.png" width="300" align="right" alt="Sketch Plaza">
+<img src="docs/img/sketch_plaza.png" width="280" align="right" alt="Sketch Plaza">
 
-La comunidad de Layer Sketch 3D: publica tus dibujos y mira los de los demás **en 3D**,
-desde la consola o desde el navegador en
+The Layer Sketch 3D community: publish your drawings and view everyone's **in 3D**, on the
+console or in a browser at
 **[dibujo3d.dibujo3d-server.workers.dev](https://dibujo3d.dibujo3d-server.workers.dev)**.
 
-- Pestañas **Recientes**, **Más votados**, **Reto** y **Míos**.
-- Da **estrellas** a los dibujos que te gusten.
-- **Reto semanal**: cada lunes hay un tema nuevo (en los 12 idiomas). Al publicar, elige
-  «Al reto» para que aparezca en su pestaña.
-- **Remix**: copia el dibujo de otra persona a Mis dibujos para editarlo. Al publicarlo sale
-  «remix de …» con el nombre del autor original.
-- **Enlace para compartir**: cada dibujo tiene su dirección (`/d/número`). Al pegarla en
-  WhatsApp, Discord, etc. se ve la imagen.
-- **Reportar**: si algo no es apropiado. Con 3 reportes de consolas distintas se oculta solo
-  hasta que se revise.
+- **Recent**, **Top**, **Challenge** and **Mine** tabs, and **stars** for the ones you like.
+- **Weekly challenge**: a new theme every Monday. Pick "To challenge" when publishing.
+- **Remix**: copy someone's drawing to edit it; it's published as "remix of …" crediting the original author.
+- **Share link**: every drawing has its own URL (`/d/number`) with a preview image for WhatsApp, Discord, etc.
+- **Report**: 3 reports from different consoles hide a drawing until it's reviewed.
+
+There are no accounts. The first time you publish, your console gets a **secret code**
+(`/3ds/Dibujo3D/token.txt`). **Menu → My code** shows it; enter it on another SD or console
+with **Use another code** to get your drawings back.
 
 <br clear="right">
 
-### Tu identidad
+## Controls
 
-No hay cuentas ni contraseñas. La primera vez que publicas, la consola recibe un **código
-secreto** (se guarda en `/3ds/Dibujo3D/token.txt`) que dice qué dibujos son tuyos.
-
-En **Menú → Mi código** puedes verlo y apuntarlo. Si cambias de SD o de consola, escríbelo
-con **Usar otro código** y recuperas tus publicaciones. No lo compartas.
-
-## Controles
-
-<img src="docs/img/ayuda.png" width="300" align="right" alt="Ayuda">
-
-| Botón | Acción |
+| Button | Action |
 |---|---|
-| Lápiz táctil | Dibujar |
-| ↑ ↓ / Circle Pad | Cambiar de capa |
-| ← → | Acercar / alejar la capa |
-| L / R | Deshacer / rehacer |
-| X | Lápiz / goma |
-| Y | Ocultar la capa |
-| SELECT | Atenuar las demás capas |
+| Stylus | Draw |
+| ↑ ↓ / Circle Pad | Change layer |
+| ← → | Move layer closer / farther |
+| L / R | Undo / redo |
+| X | Pen / eraser |
+| Y | Hide layer |
+| SELECT | Dim the other layers |
 | ZL / ZR | Zoom |
-| B + arrastrar | Moverse con zoom |
-| START | Menú |
-| Regulador 3D | Ver en 3D |
+| B + drag | Pan while zoomed |
+| START | Menu |
+
+## Install
+
+You need a console running **Luma3DS**.
+
+<img src="docs/img/qr_fbi.png" width="240" align="right" alt="QR code to install with FBI">
+
+**Easiest: scan the QR code.** Open **FBI** (with internet access), go to
+**Remote Install → Scan QR Code** and point the camera at this code. It always points to the
+**latest version**, so it works for updates too.
 
 <br clear="right">
 
-## Instalar
+Or get the files from **[Releases](../../releases)**:
 
-Necesitas una consola con **Luma3DS** (cualquier New 3DS, 3DS, 2DS o New 2DS).
+- **`LayerSketch3D.cia`** — install with **FBI**; it shows up on the HOME Menu with its icon, banner and jingle.
+- **`LayerSketch3D.3dsx`** — copy to `/3ds/` on the SD card and open it from the **Homebrew Launcher**.
 
-### Con un código QR (lo más fácil)
+## Building
 
-<img src="docs/img/qr_fbi.png" width="260" align="right" alt="QR para instalar con FBI">
-
-1. Abre **FBI** en la consola (necesita conexión a internet).
-2. Entra en **Remote Install → Scan QR Code**.
-3. Apunta la cámara al código y acepta la instalación.
-
-El código lleva siempre a la **última versión**, así que también sirve para actualizar.
-
-<br clear="right">
-
-### Descargando los archivos
-
-Descarga la última versión desde **[Releases](../../releases)**:
-
-- **`LayerSketch3D.cia`**: instálalo con **FBI**. Aparece en el menú HOME con su icono,
-  su banner y su música.
-- **`LayerSketch3D.3dsx`**: cópialo a `/3ds/` en la SD y ábrelo desde el **Homebrew Launcher**.
-
-Para actualizar, instala el `.cia` nuevo encima. Tus dibujos se conservan.
-
-## Compilar
-
-Necesitas [devkitPro](https://devkitpro.org/wiki/Getting_Started) con devkitARM y estos paquetes:
+Requires [devkitPro](https://devkitpro.org/wiki/Getting_Started) (devkitARM) and:
 
 ```sh
 dkp-pacman -S 3ds-dev 3ds-curl 3ds-mbedtls 3ds-libpng 3ds-libjpeg-turbo 3ds-zlib
-```
-
-Luego:
-
-```sh
 make                 # -> LayerSketch3D.3dsx
-./build_cia.sh       # -> dist/LayerSketch3D.cia (necesita makerom y bannertool)
+./build_cia.sh       # -> dist/LayerSketch3D.cia (needs makerom and bannertool)
 ```
 
-Los textos de los 12 idiomas están en `tools/strings.py`; tras cambiarlos ejecuta
-`python tools/gen_lang.py`. Los iconos se generan con `python tools/make_icons.py`.
+UI strings for all 12 languages live in `tools/strings.py` (run `python tools/gen_lang.py` after editing).
 
-### Servidor (Sketch Plaza)
-
-El servidor es un **Cloudflare Worker** con una base de datos **D1** (`server/`).
+The server is a **Cloudflare Worker** with a **D1** database (`server/`):
 
 ```sh
-cd server
-npm install
-npx wrangler d1 create dibujo3d-db        # pon el id en wrangler.toml
+cd server && npm install
+npx wrangler d1 create dibujo3d-db        # put the id in wrangler.toml
 npx wrangler d1 execute dibujo3d-db --remote --file=schema.sql
-npx wrangler secret put ADMIN_KEY         # clave del panel /admin
+npx wrangler secret put ADMIN_KEY         # key for the /admin moderation page
 npx wrangler deploy
 ```
 
-La dirección del servidor que usa la consola está en `source/net.h` (`SERVER_URL`).
+The console's server address is `SERVER_URL` in `source/net.h`.
 
-## Estructura
+## Credits
 
-```
-source/      código de la app (C, citro2d)
-  main.c       dibujo, capas, interfaz
-  gallery.inc  Sketch Plaza en la consola
-  mine.inc     Mis dibujos
-  camera.inc   foto de fondo
-  export.inc   PNG y foto 3D (.MPO)
-  net.c        conexión con el servidor
-gfx/         iconos de la interfaz
-cia/         icono, banner y música del menú HOME
-server/      Cloudflare Worker + D1 (API, web y panel de moderación)
-tools/       textos, iconos e imágenes del README
-```
+Made by **/anriadev**. Built with libctru, citro2d/citro3d, libcurl, Mbed TLS, libpng,
+libjpeg-turbo and zlib (devkitPro packages). `data/cacert.bin` is Mozilla's root certificate bundle (MPL 2.0).
 
-## Créditos
-
-Hecho por **/anriadev**.
-
-Usa [libctru](https://github.com/devkitPro/libctru), [citro2d](https://github.com/devkitPro/citro2d) /
-[citro3d](https://github.com/devkitPro/citro3d), libcurl, Mbed TLS, libpng, libjpeg-turbo y zlib
-(paquetes de devkitPro). `data/cacert.bin` son los certificados raíz de Mozilla (MPL 2.0).
-
-## Licencia
+## License
 
 [MIT](LICENSE) © 2026 anriadev
