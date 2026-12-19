@@ -1,0 +1,21 @@
+# compilación
+build/
+dist/
+*.3dsx
+*.smdh
+*.elf
+*.cia
+cia/*.bnr
+cia/*.icn
+source/icons.h
+
+# servidor: dependencias, caché y la clave de administrador (nunca subirla)
+server/node_modules/
+server/.wrangler/
+server/.admin-key
+.dev.vars
+
+# borradores de diseño
+tools/concepts/
+tools/*.png
+__pycache__/
